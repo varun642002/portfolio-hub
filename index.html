@@ -63,6 +63,39 @@ h1 span{color:transparent;-webkit-text-stroke:2px var(--ink)}
 .btn:hover{border-color:var(--red2);transform:translateX(3px)}
 .btn.p{background:var(--red);border-color:var(--red)}
 .btn.p:hover{background:var(--red2)}
+.work h2 small{margin-left:12px;color:var(--red2);letter-spacing:.14em}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pc{display:flex;flex-direction:column;background:linear-gradient(160deg,rgba(20,22,28,.9),rgba(9,10,13,.92));border:1px solid var(--line);overflow:hidden;transition:border-color .25s,transform .3s,box-shadow .3s}
+.pc:hover{border-color:var(--red2);transform:translateY(-4px);box-shadow:0 16px 40px -18px rgba(225,6,0,.5)}
+.pc .im{aspect-ratio:16/10;background:#0c0e13;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.pc .im>img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
+.pc:hover .im>img{transform:scale(1.06)}
+.pc .ph{display:flex;gap:8px;height:100%;padding:12px 0 0;align-items:flex-end;justify-content:center}
+.pc .ph img{height:100%;width:auto;max-width:32%;object-fit:cover;object-position:top;border-radius:8px 8px 0 0;border:1px solid var(--line);border-bottom:0}
+.pc .mk{font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:-.03em;font-size:22px;text-align:center;padding:16px;line-height:1.05}
+.pc .mk span{display:block;margin-top:8px;font:400 10px var(--mono);letter-spacing:.12em;color:var(--mute);font-style:normal}
+.pc .t{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--red2)}
+.pc b{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.pc span.d{font-size:13px;line-height:1.45;color:var(--mute)}
+.pc .st{margin-top:auto;padding-top:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:#aab}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.tgrid a{display:flex;flex-direction:column;gap:5px;padding:16px 18px;background:var(--bg);transition:background .2s}
+.tgrid a:hover{background:#12141a}
+.tgrid small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--red2)}
+.tgrid b{font-family:var(--mono);font-size:14px;font-weight:500}
+.tgrid span{font-size:13px;line-height:1.4;color:var(--mute)}
+.gal{columns:4;column-gap:12px}
+.gal img{width:100%;display:block;margin-bottom:12px;border:1px solid var(--line);cursor:zoom-in;transition:transform .3s,border-color .2s;background:#000}
+.gal img:hover{transform:scale(1.02);border-color:var(--red2)}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(4,5,7,.92);display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:4vw}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;border:1px solid var(--line)}
+.about{display:grid;grid-template-columns:200px 1fr;gap:34px;align-items:center}
+.about img{width:200px;height:200px;border-radius:50%;object-fit:cover;border:3px solid var(--red)}
+.about h3{font-size:clamp(24px,3vw,40px);line-height:1.05;font-weight:800;font-style:italic;letter-spacing:-.04em;text-transform:uppercase;margin:6px 0 14px}
+.about p{max-width:42em;color:#c4c8d0;line-height:1.6;margin-bottom:10px}
+@media(max-width:980px){.pgrid{grid-template-columns:repeat(2,1fr)}.tgrid{grid-template-columns:repeat(2,1fr)}.gal{columns:3}}
+@media(max-width:560px){.pgrid{grid-template-columns:1fr}.tgrid{grid-template-columns:1fr}.gal{columns:2}.about{grid-template-columns:1fr}.about img{width:120px;height:120px}}
 footer{max-width:1280px;margin:40px auto 0;padding:26px clamp(18px,4vw,48px) 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .tick{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);margin-top:50px;font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);padding:11px 0}
 .tick div{display:inline-block;animation:tk 40s linear infinite}
@@ -75,7 +108,7 @@ footer{max-width:1280px;margin:40px auto 0;padding:26px clamp(18px,4vw,48px) 40p
 </head>
 <body>
 <div class="bg"></div><div class="grid"></div>
-<header><b><i></i>Varun S.</b><nav><a href="#pick">Portfolios</a><a href="#work">Work</a><a href="#more">Contact</a></nav></header>
+<header><b><i></i>Varun S.</b><nav><a href="#pick">Portfolios</a><a href="#work">Work</a><a href="#oss">Open source</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#more">Contact</a></nav></header>
 
 <section class="hero">
   <div class="k">Data analyst · Full-stack developer</div>
@@ -124,16 +157,29 @@ footer{max-width:1280px;margin:40px auto 0;padding:26px clamp(18px,4vw,48px) 40p
 <div class="tick"><div id="tk"></div></div>
 
 <section class="work" id="work">
-  <h2>What's inside</h2>
-  <div class="plist">
-    <a href="https://varun642002.github.io/portfolio-v2/#work"><small>Desktop browser</small><b>Nova</b><span>A Chromium browser with no runtime dependencies. About 1,000 tests.</span></a>
-    <a href="https://varun642002.github.io/portfolio-v2/#work"><small>Fitness app</small><b>IGNYT</b><span>Workouts, nutrition and fasting in one offline-first app.</span></a>
-    <a href="https://varun642002.github.io/portfolio-v2/#work"><small>Family health</small><b>AuraVault</b><span>Records, medicines and vaccinations for a whole household.</span></a>
-    <a href="https://varun642002.github.io/portfolio-v2/#work"><small>Power BI</small><b>Olist E-Commerce</b><span>Executive, Sales and Customer dashboards on 100k orders.</span></a>
-    <a href="https://varun642002.github.io/portfolio-v2/#work"><small>People analytics</small><b>HR Workforce</b><span>Headcount, attrition and satisfaction, surfaced early.</span></a>
-    <a href="https://varun642002.github.io/portfolio-v2/#work"><small>Trainer platform</small><b>IGNYT Coach</b><span>Clients, programmes, check-ins, chat and billing.</span></a>
-    <a href="https://varun642002.github.io/portfolio-v2/#work"><small>Analytics · AI</small><b>AI Data Workspace</b><span>Profiling, cleaning, EDA, SQL and dashboards in one place.</span></a>
-    <a href="https://varun642002.github.io/portfolio-v2/#work"><small>Open-source ERP</small><b>ERP Starter Kit</b><span>A multi-branch ERP base: sales, stock, payroll, WhatsApp.</span></a>
+  <h2>All projects</h2>
+  <div class="pgrid" id="pgrid"></div>
+</section>
+
+<section class="work" id="oss">
+  <h2>Open-source toolbox <small>12 tools · all on GitHub</small></h2>
+  <div class="tgrid" id="tgrid"></div>
+</section>
+
+<section class="work" id="gallery">
+  <h2>Gallery</h2>
+  <div class="gal" id="gal"></div>
+</section>
+
+<section class="work" id="about">
+  <div class="about">
+    <img src="img/profile.png" alt="Portrait of Varun S." loading="lazy">
+    <div>
+      <h2>About</h2>
+      <h3>Measure first. Then build the system that acts on it.</h3>
+      <p>I started in mechanical engineering, working on the brake system of a Formula Student car, before moving into data analytics and then into building complete software products.</p>
+      <p>Today I'm building IGNYT Coach, the IGNYT iOS app and open-source developer tooling, and learning Azure data engineering.</p>
+    </div>
   </div>
 </section>
 
@@ -157,6 +203,29 @@ if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:red
  c.addEventListener('pointermove',e=>{if(!c.classList.contains('in'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transition='border-color .25s,box-shadow .35s';c.style.transform=`perspective(1000px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-4px)`});
  c.addEventListener('pointerleave',()=>{c.style.transition='';c.style.transform=''});
 });
+
+const GH='https://github.com/varun642002/';
+const P=[
+ ['Desktop browser · Electron','Nova','A Chromium browser with no runtime dependencies. About 1,000 tests.','Active','Electron · JS · Node',GH+'nova-browser',{img:'img/nova-1.png'}],
+ ['Fitness app · Mobile','IGNYT','Workouts, nutrition, fasting and hydration in one offline-first app.','In development','Next.js · TypeScript · Swift','https://ignytfit.in',{ph:['img/ignyt-1.jpg','img/ignyt-2.jpg','img/ignyt-3.jpg']}],
+ ['Family health vault','AuraVault','Records, medicines, appointments and vaccinations for a household.','Android 1.2.0','Expo · React Native · Firebase',GH+'auravault',{ph:['img/aura-1.png','img/aura-2.png','img/aura-3.png']}],
+ ['Power BI · BI','Olist E-Commerce','Executive, Sales and Customer dashboards on 100k Brazilian orders.','Completed','Power BI · SQL · DAX',GH+'Olist-Ecommerce-Sales-Analysis-powerbi',{img:'img/olist.png'}],
+ ['Power BI · People analytics','HR Workforce Analytics','Headcount, attrition and satisfaction, surfaced before they become problems.','Completed','Power BI · SQL · DAX',GH+'Hr-workforce-analytics-dashboard',{img:'img/hr.png'}],
+ ['Trainer platform · SaaS','IGNYT Coach','Clients, programmes, meal plans, check-ins, chat and billing for trainers.','Active','FastAPI · Next.js · PostgreSQL','https://ignyt-coach.vercel.app',{mk:['IGNYT Coach','FastAPI · Next.js · PostgreSQL'],bg:'linear-gradient(135deg,#3a0d12,#10132b)'}],
+ ['Analytics · AI','AI Data Analytics Workspace','Profiling, cleaning, EDA, SQL and dashboards in a single workspace.','Experimental','TypeScript · Python · SQL','https://ai-data-analytics-workspace.vercel.app',{mk:['AI Analytics','Profile · Clean · Explore · Explain'],bg:'linear-gradient(135deg,#0d2a3a,#1a1040)'}],
+ ['Open-source ERP','ERP Starter Kit','A multi-branch ERP base: sales, stock, invoices, payroll and WhatsApp.','Open source','React · Express · PostgreSQL',GH+'erp-starter-kit',{mk:['ERP Starter Kit','Sales · Stock · Invoices · Payroll'],bg:'linear-gradient(135deg,#2a2208,#101a2b)'}]
+];
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('pgrid').innerHTML=P.map(p=>{const v=p[6];let im='';
+ if(v.img)im=`<img src="${v.img}" alt="${esc(p[1])}" loading="lazy">`;else if(v.ph)im=`<div class="ph">${v.ph.map(x=>`<img src="${x}" alt="" loading="lazy">`).join('')}</div>`;else im=`<div class="mk">${esc(v.mk[0])}<span>${esc(v.mk[1])}</span></div>`;
+ return `<a class="pc" href="${p[5]}" target="_blank" rel="noopener"><div class="im" style="${v.bg?'background:'+v.bg:''}">${im}</div><div class="t"><small>${esc(p[0])}</small><b>${esc(p[1])}</b><span class="d">${esc(p[2])}</span><span class="st">${esc(p[3])} · ${esc(p[4])}</span></div></a>`}).join('');
+const T=[['Hook','secretguard','Keeps environment files and keys out of the model context.'],['Hook','blastradius','Warns before wide or sensitive changes.'],['Hook','testgate','Never close a session on a red build.'],['Memory','tinymem','Persistent project memory in plain JSONL.'],['Memory','recall','grep across every Claude Code session.'],['Insight','tokenlens','Where did the tokens go?'],['Insight','standup','Standup update from git and sessions.'],['Setup','envdoctor','Can this project run here?'],['Setup','claudemd-init','CLAUDE.md written from what is in the repo.'],['Teams','prompt-kit','A shared, linted slash-command library.'],['Agents','lean-workflow','Ten lean agents, six skills.'],['Ecosystem','claude-plugin-index','Weekly health report of published plugins.']];
+document.getElementById('tgrid').innerHTML=T.map(t=>`<a href="${GH+t[1]}" target="_blank" rel="noopener"><small>${t[0]}</small><b>${t[1]}</b><span>${esc(t[2])}</span></a>`).join('');
+const G=['nova-1.png','ignyt-1.jpg','olist.png','aura-1.png','nova-3.png','hr.png','ignyt-4.jpg','nova-2.png','aura-3.png','ignyt-2.jpg','nova-4.png','aura-2.png','ignyt-5.jpg'];
+document.getElementById('gal').innerHTML=G.map(g=>`<img src="img/${g}" alt="" loading="lazy">`).join('');
+const lb=document.createElement('div');lb.id='lb';document.body.appendChild(lb);lb.onclick=()=>lb.classList.remove('on');
+document.getElementById('gal').onclick=e=>{if(e.target.tagName==='IMG'){lb.innerHTML='<img src="'+e.target.src+'" alt="">';lb.classList.add('on')}};
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 </script>
 </body>
 </html>
