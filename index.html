@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Varun S. — Portfolio</title>
+<meta name="description" content="Varun S. — data analyst and full-stack developer. Pick a way to explore my work: a fast 2D portfolio, an F1 teardown in 3D, or the first 3D version.">
+<style>
+:root{--bg:#07080b;--ink:#f3f4f6;--mute:#8b909a;--line:rgba(255,255,255,.12);--red:#e10600;--red2:#ff3b2e;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(60vw 50vh at 15% 10%,rgba(225,6,0,.16),transparent 70%),radial-gradient(55vw 55vh at 90% 30%,rgba(50,90,255,.16),transparent 70%),radial-gradient(50vw 40vh at 50% 100%,rgba(255,180,0,.07),transparent 70%)}
+.grid{position:fixed;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 0,transparent 70%);mask-image:radial-gradient(ellipse at 50% 30%,#000 0,transparent 70%);animation:pan 24s linear infinite}
+@keyframes pan{to{background-position:64px 64px}}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,48px);font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+header b{display:flex;align-items:center;gap:10px;font-weight:500}
+header b i{display:block;width:24px;height:3px;background:var(--red);transform:skewX(-30deg)}
+header nav{display:flex;gap:22px;color:var(--mute)}
+header nav a:hover{color:var(--ink)}
+.hero{padding:clamp(40px,9vh,110px) clamp(18px,4vw,48px) 30px;max-width:1280px;margin:0 auto}
+.k{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--red2);margin-bottom:20px}
+h1{font-size:clamp(46px,9vw,132px);line-height:.9;font-weight:800;letter-spacing:-.05em;font-style:italic;text-transform:uppercase}
+h1 span{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.lede{margin-top:26px;max-width:36em;font-size:clamp(16px,1.5vw,21px);line-height:1.5;color:#c4c8d0}
+.stats{display:flex;gap:clamp(18px,4vw,56px);flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.stats div{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.stats b{display:block;margin-bottom:4px;font-size:clamp(24px,3vw,38px);font-weight:500;color:var(--ink);letter-spacing:0}
+.pick{max-width:1280px;margin:0 auto;padding:30px clamp(18px,4vw,48px) 10px}
+.pick h2{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);font-weight:500;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:1.25fr 1.25fr 1fr;gap:18px}
+.card{position:relative;display:flex;flex-direction:column;background:linear-gradient(160deg,rgba(20,22,28,.9),rgba(9,10,13,.92));border:1px solid var(--line);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .35s;transform-style:preserve-3d;will-change:transform;opacity:0;transform:translateY(40px)}
+.card.in{opacity:1;transform:none;transition:transform .8s cubic-bezier(.2,.9,.2,1),opacity .8s,border-color .25s,box-shadow .35s}
+.card:hover{border-color:var(--red2);box-shadow:0 20px 60px -20px rgba(225,6,0,.45)}
+.card.feat{border-top:3px solid var(--red)}
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .shot img{transform:scale(1.06)}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(7,8,11,.9))}
+.badge{position:absolute;left:14px;top:14px;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:6px 9px;background:rgba(7,8,11,.75);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.badge.hot{background:var(--red);border-color:var(--red)}
+.body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body h3{font-size:clamp(24px,2.4vw,34px);line-height:1;font-weight:800;font-style:italic;letter-spacing:-.04em;text-transform:uppercase}
+.body p{font-size:15px;line-height:1.5;color:#c4c8d0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips b{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.06em;padding:5px 8px;border:1px solid var(--line);color:#c6cad2}
+.go{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red2)}
+.go span{display:inline-block;transition:transform .25s}
+.card:hover .go span{transform:translateX(6px)}
+.best{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--mute);line-height:1.5}
+.work{max-width:1280px;margin:0 auto;padding:60px clamp(18px,4vw,48px) 10px}
+.work h2,.more h2{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);font-weight:500;margin-bottom:18px}
+.plist{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.plist a{display:flex;flex-direction:column;gap:6px;padding:18px;background:var(--bg);transition:background .2s}
+.plist a:hover{background:#12141a}
+.plist small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--red2)}
+.plist b{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.plist span{font-size:13px;line-height:1.4;color:var(--mute)}
+.more{max-width:1280px;margin:0 auto;padding:50px clamp(18px,4vw,48px) 20px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:14px 18px;border:1px solid var(--line);transition:.2s}
+.btn:hover{border-color:var(--red2);transform:translateX(3px)}
+.btn.p{background:var(--red);border-color:var(--red)}
+.btn.p:hover{background:var(--red2)}
+footer{max-width:1280px;margin:40px auto 0;padding:26px clamp(18px,4vw,48px) 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.tick{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);margin-top:50px;font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);padding:11px 0}
+.tick div{display:inline-block;animation:tk 40s linear infinite}
+.tick b{color:var(--red2);font-weight:500;margin:0 16px}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media(max-width:980px){.cards{grid-template-columns:1fr}.plist{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){header nav{display:none}.plist{grid-template-columns:1fr}h1 span{-webkit-text-stroke:1.5px var(--ink)}}
+@media(prefers-reduced-motion:reduce){.grid,.tick div{animation:none}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+<header><b><i></i>Varun S.</b><nav><a href="#pick">Portfolios</a><a href="#work">Work</a><a href="#more">Contact</a></nav></header>
+
+<section class="hero">
+  <div class="k">Data analyst · Full-stack developer</div>
+  <h1>Pick your<br><span>ride.</span></h1>
+  <p class="lede">One body of work, three ways to explore it. Start with the one that fits how much time you have.</p>
+  <div class="stats">
+    <div><b>8</b>Case studies</div><div><b>12</b>Open-source tools</div><div><b>30+</b>Public repos</div><div><b>~1,000</b>Tests in Nova</div>
+  </div>
+</section>
+
+<section class="pick" id="pick">
+  <h2>Portfolios</h2>
+  <div class="cards">
+    <a class="card feat" href="https://varun642002.github.io/portfolio-v2/">
+      <div class="shot"><span class="badge">Fast · Read-first</span><img src="img/2d.jpg" alt="2D portfolio preview" loading="lazy"></div>
+      <div class="body">
+        <h3>The Portfolio</h3>
+        <p>Case studies, screenshots, open-source tools and an about page, in a clean Apple-style layout with light and dark themes.</p>
+        <div class="chips"><b>8 case studies</b><b>Gallery</b><b>Light / dark</b></div>
+        <div class="best">Best for recruiters and quick reads. Works great on any phone.</div>
+        <div class="go">Open the 2D site <span>›</span></div>
+      </div>
+    </a>
+    <a class="card feat" href="https://varun642002.github.io/portfolio-f1/">
+      <div class="shot"><span class="badge hot">New · 3D</span><img src="img/f1.jpg" alt="F1 teardown preview" loading="lazy"></div>
+      <div class="body">
+        <h3>F1 Teardown</h3>
+        <p>An F1 car comes apart as you scroll. Every part is one of my projects, with callouts, case studies and a rev counter.</p>
+        <div class="chips"><b>Three.js</b><b>Scroll-driven</b><b>Real car model</b></div>
+        <div class="best">Best on a laptop or desktop. Loads about 8 MB of 3D.</div>
+        <div class="go">Take it apart <span>›</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://varun642002.github.io/portfolio-3d/">
+      <div class="shot"><span class="badge">Earlier version</span><img src="img/3d.jpg" alt="First 3D portfolio preview" loading="lazy"></div>
+      <div class="body">
+        <h3>3D v1</h3>
+        <p>The first 3D experiment: fly through the work on a floating path.</p>
+        <div class="chips"><b>Three.js</b><b>Fly-through</b></div>
+        <div class="go">Open <span>›</span></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<div class="tick"><div id="tk"></div></div>
+
+<section class="work" id="work">
+  <h2>What's inside</h2>
+  <div class="plist">
+    <a href="https://varun642002.github.io/portfolio-v2/#work"><small>Desktop browser</small><b>Nova</b><span>A Chromium browser with no runtime dependencies. About 1,000 tests.</span></a>
+    <a href="https://varun642002.github.io/portfolio-v2/#work"><small>Fitness app</small><b>IGNYT</b><span>Workouts, nutrition and fasting in one offline-first app.</span></a>
+    <a href="https://varun642002.github.io/portfolio-v2/#work"><small>Family health</small><b>AuraVault</b><span>Records, medicines and vaccinations for a whole household.</span></a>
+    <a href="https://varun642002.github.io/portfolio-v2/#work"><small>Power BI</small><b>Olist E-Commerce</b><span>Executive, Sales and Customer dashboards on 100k orders.</span></a>
+    <a href="https://varun642002.github.io/portfolio-v2/#work"><small>People analytics</small><b>HR Workforce</b><span>Headcount, attrition and satisfaction, surfaced early.</span></a>
+    <a href="https://varun642002.github.io/portfolio-v2/#work"><small>Trainer platform</small><b>IGNYT Coach</b><span>Clients, programmes, check-ins, chat and billing.</span></a>
+    <a href="https://varun642002.github.io/portfolio-v2/#work"><small>Analytics · AI</small><b>AI Data Workspace</b><span>Profiling, cleaning, EDA, SQL and dashboards in one place.</span></a>
+    <a href="https://varun642002.github.io/portfolio-v2/#work"><small>Open-source ERP</small><b>ERP Starter Kit</b><span>A multi-branch ERP base: sales, stock, payroll, WhatsApp.</span></a>
+  </div>
+</section>
+
+<section class="more" id="more">
+  <h2>Let's talk</h2>
+  <div class="links">
+    <a class="btn p" href="https://www.linkedin.com/in/varun64200/" target="_blank" rel="noopener">Message on LinkedIn ›</a>
+    <a class="btn" href="https://github.com/varun642002" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://ignytfit.in" target="_blank" rel="noopener">IGNYT</a>
+  </div>
+</section>
+
+<footer><span>© Varun S.</span><span>Open to data analyst, BI and full-stack roles</span></footer>
+
+<script>
+const w=['Data analyst','Full-stack developer','Power BI','SQL','Open source','Formula Student','Nova','IGNYT','Azure data engineering'];
+const one=w.map(x=>x+'<b>/</b>').join('');document.getElementById('tk').innerHTML=one+one+one;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=[...document.querySelectorAll('.card')].indexOf(e.target);setTimeout(()=>e.target.classList.add('in'),i*120);io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.card').forEach(c=>{
+ c.addEventListener('pointermove',e=>{if(!c.classList.contains('in'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transition='border-color .25s,box-shadow .35s';c.style.transform=`perspective(1000px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-4px)`});
+ c.addEventListener('pointerleave',()=>{c.style.transition='';c.style.transform=''});
+});
+</script>
+</body>
+</html>
